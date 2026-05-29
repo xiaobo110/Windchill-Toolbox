@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Windchill Toolbox 中文版",
+  "version": "0.1.0",
+  "description": "轻量级 Windchill 调试助手，支持 jcaDebug、jsDebug 和 JCA 详情解析复制。",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "*://*/Windchill/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*/Windchill/*"
+      ],
+      "js": [
+        "contentScript.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "uiOverlay.js",
+        "customizationScanner.js",
+        "logAnalyzer.js",
+        "utils.js",
+        "locales/zh-CN.js"
+      ],
+      "matches": [
+        "*://*/*"
+      ]
+    }
+  ],
+  "action": {
+    "default_title": "Windchill Toolbox 中文版"
+  }
+}
